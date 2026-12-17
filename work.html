@@ -157,6 +157,19 @@
     .piece-link { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
   }
 </style>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9T3F3B4DF3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9T3F3B4DF3');
+  // Count phone and email taps as visitor actions (the number or address itself is not sent)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'phone_click' : 'email_click');
+  });
+</script>
 </head>
 <body>
 
